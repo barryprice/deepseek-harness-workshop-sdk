@@ -21,6 +21,7 @@ jobs:
     uses: canonical/sdkcraft-actions/.github/workflows/upload.yml@4c598a2d8f7b6abd283eba15ec7a9fda8ba76318 # main
     with:
       platforms: '["amd64"]'
+      run-tests: true
       platform-flag: "--build-for"
       runs-on: '["ubuntu-latest"]'
       track: 'latest'
