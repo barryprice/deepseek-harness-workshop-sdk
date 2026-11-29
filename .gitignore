@@ -1,2 +1,3 @@
 # sdkcraft build artifacts
 *.sdk
+/tests/.spread-reuse.yaml
