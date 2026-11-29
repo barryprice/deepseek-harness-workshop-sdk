@@ -1,17 +1,25 @@
 #!/usr/bin/bash
-cat <<EOF >/etc/profile.d/deepseek-harness.sh
-export PATH="${SDK}/bin:\$PATH"
+# Wrappers rather than ${SDK}/bin on PATH: profile.d only reaches login shells,
+# and the bundled node/npm would shadow any other Node in the workshop. dsh and
+# corepack are `#!/usr/bin/env node` scripts, so each wrapper puts the bundled
+# node first for that process and its children only.
+install -d /usr/local/bin
+cat <<EOF >/usr/local/bin/dsh
+#!/usr/bin/bash
+PATH="${SDK}/bin:\$PATH" exec "${SDK}/bin/dsh" "\$@"
 EOF
+chmod +x /usr/local/bin/dsh
+# Earlier revisions exported PATH here; drop it on refresh.
+rm -f /etc/profile.d/deepseek-harness.sh
 
 # `dsh plugin` shells out to pnpm to manage a profile's out-of-tree plugins.
 # Expose pnpm via the bundled Node's corepack when it is available, so the
 # plugin workflow works without adding a separate Node/pnpm SDK. Guarded on
 # existence so we never install a broken shim.
 if [ -x "${SDK}/bin/corepack" ]; then
-    install -d /usr/local/bin
     cat <<EOF >/usr/local/bin/pnpm
 #!/usr/bin/bash
-exec "${SDK}/bin/corepack" pnpm "\$@"
+PATH="${SDK}/bin:\$PATH" exec "${SDK}/bin/corepack" pnpm "\$@"
 EOF
     chmod +x /usr/local/bin/pnpm
 fi
