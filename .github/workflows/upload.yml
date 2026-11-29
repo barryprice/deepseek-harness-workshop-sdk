@@ -5,12 +5,9 @@ on:
   push:
     branches:
       - latest
+      - next
+      - alpha
   workflow_dispatch:
-    inputs:
-      branch:
-        description: "Branch name (e.g., latest)"
-        required: true
-        type: string
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
@@ -18,10 +15,16 @@ concurrency:
 
 jobs:
   build-and-upload:
-    uses: canonical/sdkcraft-actions/.github/workflows/upload.yml@edbbef4be311aa1a21442412e2477e1b98cf5c84 # main
+    # Dispatches from any other ref (e.g. main) have no channel; skip them.
+    if: contains(fromJSON('["latest", "next", "alpha"]'), github.ref_name)
+    uses: canonical/sdkcraft-actions/.github/workflows/upload.yml@4c598a2d8f7b6abd283eba15ec7a9fda8ba76318 # main
     with:
       platforms: '["amd64"]'
+      run-tests: true
       platform-flag: "--build-for"
       runs-on: '["ubuntu-latest"]'
+      track: 'latest'
+      # npm dist-tag branch -> channel risk; see README "Snap channels".
+      risk: ${{ github.ref_name == 'next' && 'beta' || github.ref_name == 'latest' && 'candidate' || 'edge' }}
     secrets:
       SDKCRAFT_STORE_CREDENTIALS: ${{ secrets.SDKCRAFT_STORE_CREDENTIALS_PROD }}
