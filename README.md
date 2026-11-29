@@ -29,7 +29,7 @@ sdks:
         interface: tunnel
         endpoint: localhost:3080
   - name: dsh
-    channel: latest/edge
+    channel: latest/candidate
     plugs:
       dsh-web:
         interface: tunnel
@@ -51,7 +51,8 @@ the host through the `dsh-web` tunnel. The `base` may be any of `ubuntu@22.04`,
 
 ## Snap channels and (in)stability
 
-The SDK is currently only published to candidate, beta and edge tracks.
+The SDK is currently only published to the `latest/candidate`, `latest/beta`
+and `latest/edge` channels.
 
 Upstream's DeepSeek Harness releases are all marked **Pre-release**, they have
 not reached a stable release cadence yet. Upgrades between these pre-release
@@ -63,11 +64,16 @@ and breakage are not acceptable on a stable track. Once upstream starts
 producing stable releases, we will publish to `latest/stable` and keep
 the other tracks for on-going pre-release work.
 
-Upstream alpha releases go to `latest/edge`.
+Each channel follows one of upstream's npm dist-tags for `@deepseek-ai/dsh`:
 
-Upstream next releases go to `latest/beta`.
+| npm dist-tag | SDK channel        |
+|--------------|--------------------|
+| `latest`     | `latest/candidate` |
+| `next`       | `latest/beta`      |
+| `alpha`      | `latest/edge`      |
 
-Upstream release candidates (`-rc`) releases go to `latest/candidate`.
+Upstream can point two dist-tags at the same version (for example a release
+candidate on both `next` and `latest`), so two channels may carry the same build.
 
 Only stable releases will be promoted to `latest/stable`.
 
