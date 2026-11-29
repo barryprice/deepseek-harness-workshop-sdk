@@ -1,0 +1,17 @@
+summary: Launch a workshop with the dsh SDK and verify the CLI runs
+
+prepare: |
+  envsubst '${BASE}' <workshop.yaml.in >workshop.yaml
+  workshop launch
+
+restore: |
+  workshop remove || true
+
+execute: |
+  workshop info | MATCH 'status:\s+ready'
+  # Non-login on purpose: the setup-base wrappers must work without profile.d.
+  workshop exec -- dsh --version | MATCH "^${EXPECTED_VERSION}$"
+  workshop exec -- pnpm --version | MATCH '^[0-9]+\.'
+
+debug: |
+  workshop tasks
