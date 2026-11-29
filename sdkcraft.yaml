@@ -30,6 +30,9 @@ parts:
     plugin: npm
     source: .
     npm-include-node: true
+    # Fail the build, not the first launch, when upstream needs a newer Node.
+    build-environment:
+      - npm_config_engine_strict: "true"
     # Node 24 (Active LTS "Krypton"); matches upstream's build/publish runtime
     # and its engines floor (^22.19.0 || >=24.0.0). Node 22 is in maintenance.
     # Renovate tracks this value (see the `node` regex custom manager in
