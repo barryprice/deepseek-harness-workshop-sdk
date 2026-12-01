@@ -40,26 +40,38 @@
       "matchPackageNames": ["@deepseek-ai/dsh"],
       "matchBaseBranches": ["latest"],
       "ignoreUnstable": false,
-      "followTag": "latest"
+      "followTag": "latest",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
     },
     {
       "matchPackageNames": ["@deepseek-ai/dsh"],
       "matchBaseBranches": ["next"],
       "ignoreUnstable": false,
-      "followTag": "next"
+      "followTag": "next",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
     },
     {
       "matchPackageNames": ["@deepseek-ai/dsh"],
       "matchBaseBranches": ["alpha"],
       "ignoreUnstable": false,
-      "followTag": "alpha"
+      "followTag": "alpha",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
     },
     {
       "matchPackageNames": ["node"],
       "matchBaseBranches": ["latest", "next", "alpha"],
       "versioning": "node",
       "respectLatest": true,
-      "major": { "enabled": false }
+      "major": { "enabled": false },
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
     }
   ]
 }
